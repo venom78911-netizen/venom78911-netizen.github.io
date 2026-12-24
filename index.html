@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rohit Das | Video Editor, Graphic Designer & Web Designer</title>
+<meta name="description" content="Rohit Das edits short-form reels, designs posters and social posts, and builds product web pages for small brands and creators. Based in Assam, working remotely.">
+<meta property="og:title" content="Rohit Das | Reels, posters and product pages">
+<meta property="og:description" content="Short-form reel editing, poster design and simple product web pages for small brands.">
+<meta property="og:image" content="sprite-poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#15172B; --paper:#F2F3F5; --white:#FFFFFF; --cobalt:#3046FF; --marigold:#FFB020; --mute:#5B5F73; --line:#D9DBE3;
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Instrument Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+
+/* nav */
+.nav{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0}
+.brand{font-family:var(--display);font-weight:800;font-size:1.25rem;text-decoration:none;letter-spacing:-.01em}
+.brand span{display:inline-block;width:.55em;height:.55em;background:var(--marigold);border-radius:50%;margin-left:.15em}
+.nav ul{display:flex;gap:1.5rem;list-style:none;font-weight:500;font-size:.95rem}
+.nav ul a{text-decoration:none}
+.nav ul a:hover{color:var(--cobalt)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center;padding:2.5rem 0 5rem}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(3.2rem,9vw,7.2rem);line-height:.92;letter-spacing:-.035em}
+.hero .role{font-family:var(--display);font-weight:500;font-size:clamp(1.25rem,2.4vw,1.6rem);line-height:1.3;margin-top:1.5rem;max-width:28ch}
+.hero p.lede{color:var(--mute);margin-top:1rem;max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.4rem;border-radius:999px;font-weight:600;text-decoration:none;transition:transform .15s ease,background .15s ease}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--cobalt);color:var(--white)}
+.btn-primary:hover{background:#1f33d6}
+.btn-ghost{border:2px solid var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--paper)}
+.avail{display:inline-flex;align-items:center;gap:.5rem;font-size:.9rem;color:var(--mute);margin-top:1.5rem}
+.avail::before{content:"";width:.6rem;height:.6rem;border-radius:50%;background:#1FB66B;box-shadow:0 0 0 4px #1fb66b2e}
+
+.reel{position:relative;justify-self:end;width:min(340px,100%)}
+.reel video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:28px;background:var(--ink);box-shadow:0 30px 60px -25px #15172b80}
+.reel figcaption{position:absolute;left:-1.5rem;bottom:2rem;background:var(--white);padding:.7rem 1rem;border-radius:14px;font-size:.85rem;line-height:1.35;box-shadow:0 12px 30px -12px #15172b55;max-width:15rem}
+.reel figcaption strong{display:block;font-family:var(--display);font-size:1rem}
+
+@media (prefers-reduced-motion:no-preference){
+  .hero h1,.hero .role,.hero .lede,.hero .cta,.reel{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+  .hero .role{animation-delay:.08s}.hero .lede{animation-delay:.14s}.hero .cta{animation-delay:.2s}.reel{animation-delay:.12s}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+}
+
+/* sections */
+section{padding:5rem 0}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(2rem,4.5vw,3rem);line-height:1.05;letter-spacing:-.02em;max-width:20ch}
+.intro{color:var(--mute);margin-top:.75rem;max-width:56ch}
+
+.dark{background:var(--ink);color:var(--paper)}
+.dark .intro{color:#B9BCCB}
+
+/* work */
+.case{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;margin-top:3rem;align-items:start}
+.stills{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.stills img{border-radius:18px;aspect-ratio:9/16;object-fit:cover}
+.stills img:last-child{margin-top:3rem}
+.case h3{font-family:var(--display);font-size:1.75rem;font-weight:700;line-height:1.15}
+.case .kind{color:var(--marigold);font-weight:600;margin-bottom:.4rem}
+.case p{margin-top:1rem;color:#C9CBD8}
+.case dl{margin-top:1.5rem;display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.25rem;font-size:.95rem}
+.case dt{color:#8D91A6}
+.more{margin-top:4rem;border-top:1px solid #2C2F48}
+.more li{list-style:none;display:grid;grid-template-columns:1fr 2fr;gap:1.5rem;padding:1.4rem 0;border-bottom:1px solid #2C2F48}
+.more strong{font-family:var(--display);font-size:1.2rem;font-weight:700}
+.more span{color:#B9BCCB}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:3rem}
+.svc{background:var(--white);border-radius:22px;padding:1.75rem}
+.svc:first-child{background:var(--cobalt);color:var(--white)}
+.svc:first-child li{border-color:#ffffff33}
+.svc h3{font-family:var(--display);font-size:1.45rem;font-weight:700;line-height:1.2}
+.svc p{margin-top:.6rem;font-size:.97rem;opacity:.85}
+.svc ul{margin-top:1.25rem;list-style:none;font-size:.95rem}
+.svc li{padding:.5rem 0;border-top:1px solid var(--line)}
+
+/* process */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3rem;list-style:none}
+.steps li{counter-increment:s;border-top:3px solid var(--ink);padding-top:1rem}
+.steps li::before{content:counter(s);font-family:var(--display);font-weight:800;font-size:2.4rem;line-height:1;color:var(--cobalt);display:block;margin-bottom:.5rem}
+.steps strong{display:block;font-family:var(--display);font-size:1.15rem}
+.steps span{color:var(--mute);font-size:.95rem}
+
+/* skills + certs */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:3rem}
+.tools{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.tools li{list-style:none;background:var(--white);border:1px solid var(--line);padding:.45rem .9rem;border-radius:999px;font-size:.93rem;font-weight:500}
+.two h3{font-family:var(--display);font-size:1.3rem}
+.certs{margin-top:1rem;list-style:none}
+.certs li{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
+.certs li span:last-child{color:var(--mute);font-size:.9rem;text-align:right;white-space:nowrap}
+
+/* contact */
+.contact{background:var(--marigold);border-radius:32px;padding:clamp(2rem,6vw,4.5rem);margin-bottom:3rem}
+.contact h2{max-width:16ch}
+.contact p{margin-top:1rem;max-width:48ch}
+.contact .btn-ghost:hover{background:var(--ink);color:var(--marigold)}
+footer{padding:2rem 0 3rem;color:var(--mute);font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+
+@media (max-width:860px){
+  .nav ul{display:none}
+  .hero,.case,.two{grid-template-columns:1fr}
+  .hero{padding-top:1rem;gap:2.5rem}
+  .reel{justify-self:center}
+  .reel figcaption{left:-.75rem}
+  .services{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .more li{grid-template-columns:1fr;gap:.25rem}
+  section{padding:3.75rem 0}
+}
+@media (max-width:420px){.steps{grid-template-columns:1fr}.certs li{flex-direction:column;gap:.1rem}.certs li span:last-child{text-align:left}}
+</style>
+</head>
+<body>
+<header class="wrap nav">
+  <a class="brand" href="#top" aria-label="Rohit Das, home">Rohit Das<span aria-hidden="true"></span></a>
+  <nav aria-label="Main"><ul>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul></nav>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <h1>Rohit<br>Das</h1>
+      <p class="role">I edit reels, design posters and build product pages for small brands.</p>
+      <p class="lede">Video editor and graphic designer from Assam, working online with shops and creators across India. Send me one clip or one product photo and I'll show you a free sample before you pay anything.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://instagram.com/editor_plus_web_dev" target="_blank" rel="noopener">Message on Instagram</a>
+        <a class="btn btn-ghost" href="mailto:venom78911@gmail.com?subject=Project%20enquiry">Email me</a>
+      </div>
+      <p class="avail">Taking new projects, remote</p>
+    </div>
+    <figure class="reel">
+      <video src="sprite-reel.mp4" poster="sprite-poster.jpg" autoplay muted loop playsinline aria-label="Product reel for a lemon-lime soda can"></video>
+      <figcaption><strong>Product reel</strong>8-second ad for a soda can, cut for Instagram Reels</figcaption>
+    </figure>
+  </div>
+
+  <section class="dark" id="work">
+    <div class="wrap">
+      <h2>Selected work</h2>
+      <p class="intro">Concept pieces I made to practise brand work. Ask me for the full files and edit breakdowns.</p>
+
+      <div class="case">
+        <div class="stills">
+          <img src="sprite-still.jpg" alt="Soda can mid-animation with lime slices flying in" loading="lazy">
+          <img src="sprite-poster.jpg" alt="Final frame of the soda reel with the can centred" loading="lazy">
+        </div>
+        <div>
+          <p class="kind">Reel and poster</p>
+          <h3>Sprite: lemon-lime product ad</h3>
+          <p>A vertical product reel built for Instagram. The can drops into frame, lime slices and water drops move around it, and the headline lands on the beat. The same artwork works as a static poster.</p>
+          <dl>
+            <dt>Format</dt><dd>9:16 reel, 1080 × 1920, 8 seconds</dd>
+            <dt>Work</dt><dd>Layout, motion, text animation, colour</dd>
+            <dt>Tools</dt><dd>Adobe Express, Canva</dd>
+          </dl>
+        </div>
+      </div>
+
+      <ul class="more">
+        <li><strong>Aero Drift Sneakers</strong><span>A product landing page for a sneaker brand concept, written in HTML and CSS and built to look good on phones first.</span></li>
+        <li><strong>Posters and social posts</strong><span>Offer posters, festival posts and story graphics for local shops, sized for Instagram and WhatsApp.</span></li>
+        <li><strong>Apps and small games</strong><span>Learning projects including a study helper for Assam HS students and a match puzzle game.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <h2>What I can make for you</h2>
+      <p class="intro">Clear prices are agreed before work starts. Every job begins with a free sample.</p>
+      <div class="services">
+        <article class="svc">
+          <h3>Reel editing</h3>
+          <p>Short videos that stop the scroll for products, shops and creators.</p>
+          <ul><li>Cuts, transitions and beat sync</li><li>Text and captions</li><li>Instagram, YouTube Shorts sizes</li></ul>
+        </article>
+        <article class="svc">
+          <h3>Posters and social posts</h3>
+          <p>Graphics for offers, launches and festivals that read well on a phone.</p>
+          <ul><li>Offer and sale posters</li><li>Post and story sets</li><li>Photo clean-up and editing</li></ul>
+        </article>
+        <article class="svc">
+          <h3>Product web pages</h3>
+          <p>A simple one-page site to show one product or a small shop online.</p>
+          <ul><li>Mobile-first layout</li><li>Photos, prices and contact buttons</li><li>Free hosting setup</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <h2>How a project goes</h2>
+      <ol class="steps">
+        <li><strong>You send the brief</strong><span>A few photos or clips and what you want to sell.</span></li>
+        <li><strong>Free sample</strong><span>I make one short sample so you can judge the style.</span></li>
+        <li><strong>Edits</strong><span>You tell me what to change. Two rounds are included.</span></li>
+        <li><strong>Final files</strong><span>Ready-to-post files in the sizes you need.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="about" style="padding-top:0">
+    <div class="wrap">
+      <h2>About me</h2>
+      <p class="intro">I'm a Class 12 science student from Hailakandi, Assam. I learned editing and design on my own and keep my skills current with free certified courses. I speak Bengali, Hindi and English.</p>
+      <div class="two">
+        <div>
+          <h3>Tools I use</h3>
+          <ul class="tools">
+            <li>Adobe Express</li><li>Canva</li><li>HTML and CSS</li><li>Google AI Studio</li><li>Firebase</li><li>Kodular</li><li>GDevelop</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Certificates</h3>
+          <ul class="certs">
+            <li><span>Social Media Certified</span><span>HubSpot Academy</span></li>
+            <li><span>Social Media Marketing</span><span>HP LIFE</span></li>
+            <li><span>AI for Beginners</span><span>HP LIFE</span></li>
+            <li><span>AI for Business Professionals</span><span>HP LIFE</span></li>
+            <li><span>Critical Thinking in the AI Era</span><span>HP LIFE</span></li>
+            <li><span>Strategic Planning in the AI Age</span><span>HP LIFE</span></li>
+            <li><span>Canva Essentials</span><span>Canva Design School</span></li>
+            <li><span>Yuva AI for All</span><span>NIELIT</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap" id="contact">
+    <div class="contact">
+      <h2>Have a product to show? Let's make it look good.</h2>
+      <p>Send me one photo or clip of your product and I'll make a free sample for you first.</p>
+      <div class="cta">
+        <a class="btn btn-ghost" href="https://instagram.com/editor_plus_web_dev" target="_blank" rel="noopener">@editor_plus_web_dev</a>
+        <a class="btn btn-ghost" href="mailto:venom78911@gmail.com?subject=Project%20enquiry">venom78911@gmail.com</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="wrap">
+  <span>© 2026 Rohit Das</span>
+  <span>Hailakandi, Assam · Working remotely</span>
+</footer>
+</body>
+</html>
