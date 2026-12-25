@@ -61,6 +61,7 @@ img,video{display:block;max-width:100%}
 /* sections */
 section{padding:5rem 0}
 h2{font-family:var(--display);font-weight:700;font-size:clamp(2rem,4.5vw,3rem);line-height:1.05;letter-spacing:-.02em;max-width:20ch}
+h3.sub{font-family:var(--display);font-size:1.4rem;font-weight:700;margin-top:3.5rem}
 .intro{color:var(--mute);margin-top:.75rem;max-width:56ch}
 
 .dark{background:var(--ink);color:var(--paper)}
@@ -76,6 +77,27 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(2rem,4.5vw,3rem);l
 .case p{margin-top:1rem;color:#C9CBD8}
 .case dl{margin-top:1.5rem;display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.25rem;font-size:.95rem}
 .case dt{color:#8D91A6}
+
+.reels{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-top:1.5rem}
+.reelcard{background:#1E2138;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.reelcard video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
+.reelcard.wide video{aspect-ratio:16/9}
+.reelcard figcaption{padding:.8rem 1rem 1rem}
+.reelcard strong{font-family:var(--display);font-size:.98rem;display:block;line-height:1.25}
+.reelcard span{color:#B9BCCB;font-size:.82rem;display:block;margin-top:.2rem}
+
+.posters{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-top:1.5rem}
+.postercard{background:#1E2138;border-radius:18px;overflow:hidden}
+.postercard img{width:100%;aspect-ratio:5/7;object-fit:cover;object-position:top}
+.postercard figcaption{padding:.7rem 1rem;font-size:.9rem;color:#B9BCCB}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;margin-top:3rem;align-items:start}
+.split img{border-radius:18px;border:1px solid #2C2F48}
+.split h3{font-family:var(--display);font-size:1.6rem;font-weight:700}
+.split p{margin-top:.9rem;color:#C9CBD8}
+.split ul{margin-top:1.2rem;list-style:none;font-size:.95rem;color:#C9CBD8}
+.split li{padding:.45rem 0;border-top:1px solid #2C2F48}
+
 .more{margin-top:4rem;border-top:1px solid #2C2F48}
 .more li{list-style:none;display:grid;grid-template-columns:1fr 2fr;gap:1.5rem;padding:1.4rem 0;border-bottom:1px solid #2C2F48}
 .more strong{font-family:var(--display);font-size:1.2rem;font-weight:700}
@@ -103,9 +125,14 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(2rem,4.5vw,3rem);l
 .tools{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
 .tools li{list-style:none;background:var(--white);border:1px solid var(--line);padding:.45rem .9rem;border-radius:999px;font-size:.93rem;font-weight:500}
 .two h3{font-family:var(--display);font-size:1.3rem}
-.certs{margin-top:1rem;list-style:none}
-.certs li{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
-.certs li span:last-child{color:var(--mute);font-size:.9rem;text-align:right;white-space:nowrap}
+.certgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;margin-top:1.5rem}
+.cert{display:block;background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
+.cert:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px #15172b66}
+.cert .thumb{display:block;width:100%;aspect-ratio:5/7;background-image:url(certs-sheet.jpg);background-size:500% 600%;background-repeat:no-repeat;border-bottom:1px solid var(--line)}
+.cert .t{display:block;padding:.6rem .7rem .7rem;font-size:.8rem;line-height:1.35}
+.cert .t b{display:block;font-weight:600}
+.cert .t span{color:var(--mute);font-size:.74rem}
+.certnote{color:var(--mute);font-size:.9rem;margin-top:1rem}
 
 /* contact */
 .contact{background:var(--marigold);border-radius:32px;padding:clamp(2rem,6vw,4.5rem);margin-bottom:3rem}
@@ -116,16 +143,24 @@ footer{padding:2rem 0 3rem;color:var(--mute);font-size:.9rem;display:flex;justif
 
 @media (max-width:860px){
   .nav ul{display:none}
-  .hero,.case,.two{grid-template-columns:1fr}
+  .hero,.case,.two,.split{grid-template-columns:1fr}
   .hero{padding-top:1rem;gap:2.5rem}
   .reel{justify-self:center}
   .reel figcaption{left:-.75rem}
   .services{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr 1fr}
+  .reels{grid-template-columns:1fr 1fr}
+  .posters{grid-template-columns:1fr 1fr}
+  .certgrid{grid-template-columns:repeat(3,1fr)}
   .more li{grid-template-columns:1fr;gap:.25rem}
   section{padding:3.75rem 0}
 }
-@media (max-width:420px){.steps{grid-template-columns:1fr}.certs li{flex-direction:column;gap:.1rem}.certs li span:last-child{text-align:left}}
+@media (max-width:520px){
+  .steps{grid-template-columns:1fr}
+  .reels{grid-template-columns:1fr}
+  .certgrid{grid-template-columns:1fr 1fr}
+  .cert .t{font-size:.75rem}
+}
 </style>
 </head>
 <body>
@@ -146,7 +181,7 @@ footer{padding:2rem 0 3rem;color:var(--mute);font-size:.9rem;display:flex;justif
       <p class="role">I edit reels, design posters and build product pages for small brands.</p>
       <p class="lede">Video editor and graphic designer from Assam, working online with shops and creators across India. Send me one clip or one product photo and I'll show you a free sample before you pay anything.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="https://instagram.com/editor_plus_web_dev" target="_blank" rel="noopener">Message on Instagram</a>
+        <a class="btn btn-primary" href="https://instagram.com/rohit_works24" target="_blank" rel="noopener">Message on Instagram</a>
         <a class="btn btn-ghost" href="mailto:venom78911@gmail.com?subject=Project%20enquiry">Email me</a>
       </div>
       <p class="avail">Taking new projects, remote</p>
@@ -179,9 +214,67 @@ footer{padding:2rem 0 3rem;color:var(--mute);font-size:.9rem;display:flex;justif
         </div>
       </div>
 
+      <h3 class="sub">Reels and edits</h3>
+      <div class="reels">
+        <figure class="reelcard">
+  <video src="sprite-reel.mp4" poster="sprite-reel.jpg" controls preload="none" playsinline aria-label="Sprite: can animation"></video>
+  <figcaption><strong>Sprite: can animation</strong><span>Product reel, 8 seconds</span></figcaption>
+</figure><figure class="reelcard wide">
+  <video src="sprite-banner.mp4" poster="sprite-banner.jpg" controls preload="none" playsinline aria-label="Sprite: banner"></video>
+  <figcaption><strong>Sprite: banner</strong><span>Brand banner, 4 seconds</span></figcaption>
+</figure><figure class="reelcard">
+  <video src="bmw-m4-reel.mp4" poster="bmw-m4-reel.jpg" controls preload="none" playsinline aria-label="BMW: front end"></video>
+  <figcaption><strong>BMW: front end</strong><span>Reel cut, 22 seconds</span></figcaption>
+</figure><figure class="reelcard">
+  <video src="bmw-m4-promo.mp4" poster="bmw-m4-promo.jpg" controls preload="none" playsinline aria-label="McLaren: car meet"></video>
+  <figcaption><strong>McLaren: car meet</strong><span>Short clip, 11 seconds</span></figcaption>
+</figure><figure class="reelcard wide">
+  <video src="bmw-m3-edit.mp4" poster="bmw-m3-edit.jpg" controls preload="none" playsinline aria-label="BMW M3: detail edit"></video>
+  <figcaption><strong>BMW M3: detail edit</strong><span>Colour and pace edit, 15 seconds</span></figcaption>
+</figure><figure class="reelcard wide">
+  <video src="mclaren-edit.mp4" poster="mclaren-edit.jpg" controls preload="none" playsinline aria-label="BMW M4 Competition: phone mockup"></video>
+  <figcaption><strong>BMW M4 Competition: phone mockup</strong><span>Mockup edit, 18 seconds</span></figcaption>
+</figure><figure class="reelcard">
+  <video src="spanish-words.mp4" poster="spanish-words.jpg" controls preload="none" playsinline aria-label="Spanish is easy, right?"></video>
+  <figcaption><strong>Spanish is easy, right?</strong><span>Meme edit, 35 seconds</span></figcaption>
+</figure><figure class="reelcard">
+  <video src="aero-drift.mp4" poster="aero-drift.jpg" controls preload="none" playsinline aria-label="Aero Drift: page walkthrough"></video>
+  <figcaption><strong>Aero Drift: page walkthrough</strong><span>Screen recording, 10 seconds</span></figcaption>
+</figure>
+      </div>
+
+      <h3 class="sub">Posters</h3>
+      <div class="posters">
+        <figure class="postercard">
+  <a href="sonix-blue.jpg" target="_blank" rel="noopener"><img src="sonix-blue.jpg" alt="Sonix Airwave: blue poster" loading="lazy"></a>
+  <figcaption>Sonix Airwave: blue</figcaption>
+</figure><figure class="postercard">
+  <a href="sonix-red.jpg" target="_blank" rel="noopener"><img src="sonix-red.jpg" alt="Sonix Airwave: red poster" loading="lazy"></a>
+  <figcaption>Sonix Airwave: red</figcaption>
+</figure><figure class="postercard">
+  <a href="sonix-green.jpg" target="_blank" rel="noopener"><img src="sonix-green.jpg" alt="Sonix Airwave: green poster" loading="lazy"></a>
+  <figcaption>Sonix Airwave: green</figcaption>
+</figure><figure class="postercard">
+  <a href="sonix-purple.jpg" target="_blank" rel="noopener"><img src="sonix-purple.jpg" alt="Sonix Airwave: purple poster" loading="lazy"></a>
+  <figcaption>Sonix Airwave: purple</figcaption>
+</figure>
+      </div>
+
+      <div class="split">
+        <img src="aero-drift.jpg" alt="Aero Drift sneaker product page on a phone" loading="lazy">
+        <div>
+          <p class="kind">Product page</p>
+          <h3>Aero Drift Sneakers</h3>
+          <p>A mobile-first product landing page for a sneaker brand concept, written in HTML and CSS. Product photos, colour picker, size, price and a buy button, built to look right on a phone before anything else.</p>
+          <ul>
+            <li>HTML and CSS, no framework</li>
+            <li>Product gallery and colour options</li>
+            <li>Price and call to action</li>
+          </ul>
+        </div>
+      </div>
+
       <ul class="more">
-        <li><strong>Aero Drift Sneakers</strong><span>A product landing page for a sneaker brand concept, written in HTML and CSS and built to look good on phones first.</span></li>
-        <li><strong>Posters and social posts</strong><span>Offer posters, festival posts and story graphics for local shops, sized for Instagram and WhatsApp.</span></li>
         <li><strong>Apps and small games</strong><span>Learning projects including a study helper for Assam HS students and a match puzzle game.</span></li>
       </ul>
     </div>
@@ -235,19 +328,107 @@ footer{padding:2rem 0 3rem;color:var(--mute);font-size:.9rem;display:flex;justif
           </ul>
         </div>
         <div>
-          <h3>Certificates</h3>
-          <ul class="certs">
-            <li><span>Social Media Certified</span><span>HubSpot Academy</span></li>
-            <li><span>Social Media Marketing</span><span>HP LIFE</span></li>
-            <li><span>AI for Beginners</span><span>HP LIFE</span></li>
-            <li><span>AI for Business Professionals</span><span>HP LIFE</span></li>
-            <li><span>Critical Thinking in the AI Era</span><span>HP LIFE</span></li>
-            <li><span>Strategic Planning in the AI Age</span><span>HP LIFE</span></li>
-            <li><span>Canva Essentials</span><span>Canva Design School</span></li>
-            <li><span>Yuva AI for All</span><span>NIELIT</span></li>
-          </ul>
+          <h3>How I work</h3>
+          <p class="intro" style="margin-top:1rem">One free sample first, then two rounds of changes, then final files in the sizes you need. I reply on Instagram or email, usually the same day.</p>
         </div>
       </div>
+
+      <h3 class="sub">Certificates</h3>
+      <p class="intro">30 certificates from HubSpot, HP LIFE, Canva, NIELIT, Anthropic Academy and Microsoft Learn, all completed in 2026.</p>
+      <div class="certgrid">
+        <div class="cert" role="img" aria-label="Social Media Certified certificate">
+  <span class="thumb" style="background-position:0% 0%"></span>
+  <span class="t"><b>Social Media Certified</b><span>HubSpot Academy</span></span>
+</div><div class="cert" role="img" aria-label="Yuva AI for All (NSQF Level 2) certificate">
+  <span class="thumb" style="background-position:25% 0%"></span>
+  <span class="t"><b>Yuva AI for All (NSQF Level 2)</b><span>NIELIT, Skill India</span></span>
+</div><div class="cert" role="img" aria-label="Canva Essentials certificate">
+  <span class="thumb" style="background-position:50% 0%"></span>
+  <span class="t"><b>Canva Essentials</b><span>Canva Design School</span></span>
+</div><div class="cert" role="img" aria-label="Social Media Marketing certificate">
+  <span class="thumb" style="background-position:75% 0%"></span>
+  <span class="t"><b>Social Media Marketing</b><span>HP LIFE</span></span>
+</div><div class="cert" role="img" aria-label="AI for Beginners certificate">
+  <span class="thumb" style="background-position:100% 0%"></span>
+  <span class="t"><b>AI for Beginners</b><span>HP LIFE</span></span>
+</div><div class="cert" role="img" aria-label="AI for Business Professionals certificate">
+  <span class="thumb" style="background-position:0% 20%"></span>
+  <span class="t"><b>AI for Business Professionals</b><span>HP LIFE</span></span>
+</div><div class="cert" role="img" aria-label="Critical Thinking in the AI Era certificate">
+  <span class="thumb" style="background-position:25% 20%"></span>
+  <span class="t"><b>Critical Thinking in the AI Era</b><span>HP LIFE</span></span>
+</div><div class="cert" role="img" aria-label="Strategic Planning in the AI Age certificate">
+  <span class="thumb" style="background-position:50% 20%"></span>
+  <span class="t"><b>Strategic Planning in the AI Age</b><span>HP LIFE</span></span>
+</div><div class="cert" role="img" aria-label="AI Fluency: Framework and Foundations certificate">
+  <span class="thumb" style="background-position:75% 20%"></span>
+  <span class="t"><b>AI Fluency: Framework and Foundations</b><span>Anthropic Academy</span></span>
+</div><div class="cert" role="img" aria-label="Transform your everyday business processes with agents certificate">
+  <span class="thumb" style="background-position:100% 20%"></span>
+  <span class="t"><b>Transform your everyday business processes with agents</b><span>Microsoft Learn</span></span>
+</div><div class="cert" role="img" aria-label="Analyze text with Azure Language in Foundry Tools certificate">
+  <span class="thumb" style="background-position:0% 40%"></span>
+  <span class="t"><b>Analyze text with Azure Language in Foundry Tools</b><span>Microsoft Learn</span></span>
+</div><div class="cert" role="img" aria-label="Develop a text analysis agent with the Azure Language MCP server certificate">
+  <span class="thumb" style="background-position:25% 40%"></span>
+  <span class="t"><b>Develop a text analysis agent with the Azure Language MCP server</b><span>Microsoft Learn</span></span>
+</div><div class="cert" role="img" aria-label="Develop a speech-capable generative AI application certificate">
+  <span class="thumb" style="background-position:50% 40%"></span>
+  <span class="t"><b>Develop a speech-capable generative AI application</b><span>Microsoft Learn</span></span>
+</div><div class="cert" role="img" aria-label="Create speech-enabled apps with Azure Speech in Microsoft Foundry Tools certificate">
+  <span class="thumb" style="background-position:75% 40%"></span>
+  <span class="t"><b>Create speech-enabled apps with Azure Speech in Microsoft Foundry Tools</b><span>Microsoft Learn</span></span>
+</div><div class="cert" role="img" aria-label="Develop a speech agent with the Azure Speech MCP server certificate">
+  <span class="thumb" style="background-position:100% 40%"></span>
+  <span class="t"><b>Develop a speech agent with the Azure Speech MCP server</b><span>Microsoft Learn</span></span>
+</div><div class="cert" role="img" aria-label="Develop an Azure Speech Voice Live agent in Microsoft Foundry certificate">
+  <span class="thumb" style="background-position:0% 60%"></span>
+  <span class="t"><b>Develop an Azure Speech Voice Live agent in Microsoft Foundry</b><span>Microsoft Learn</span></span>
+</div><div class="cert" role="img" aria-label="Translate text and speech with Microsoft Foundry Tools certificate">
+  <span class="thumb" style="background-position:25% 60%"></span>
+  <span class="t"><b>Translate text and speech with Microsoft Foundry Tools</b><span>Microsoft Learn</span></span>
+</div><div class="cert" role="img" aria-label="Share and use agents certificate">
+  <span class="thumb" style="background-position:50% 60%"></span>
+  <span class="t"><b>Share and use agents</b><span>Microsoft Learn</span></span>
+</div><div class="cert" role="img" aria-label="Get started with agents certificate">
+  <span class="thumb" style="background-position:75% 60%"></span>
+  <span class="t"><b>Get started with agents</b><span>Microsoft Learn</span></span>
+</div><div class="cert" role="img" aria-label="Work smarter with AI certificate">
+  <span class="thumb" style="background-position:100% 60%"></span>
+  <span class="t"><b>Work smarter with AI</b><span>Microsoft Learn</span></span>
+</div><div class="cert" role="img" aria-label="Enhance your productivity with prebuilt Microsoft 365 Copilot agents certificate">
+  <span class="thumb" style="background-position:0% 80%"></span>
+  <span class="t"><b>Enhance your productivity with prebuilt Microsoft 365 Copilot agents</b><span>Microsoft Learn</span></span>
+</div><div class="cert" role="img" aria-label="From inbox to impact: improve your email workflows with AI certificate">
+  <span class="thumb" style="background-position:25% 80%"></span>
+  <span class="t"><b>From inbox to impact: improve your email workflows with AI</b><span>Microsoft Learn</span></span>
+</div><div class="cert" role="img" aria-label="Unlock productivity and unleash creativity with AI-powered chat certificate">
+  <span class="thumb" style="background-position:50% 80%"></span>
+  <span class="t"><b>Unlock productivity and unleash creativity with AI-powered chat</b><span>Microsoft Learn</span></span>
+</div><div class="cert" role="img" aria-label="Explore Microsoft 365 administration certificate">
+  <span class="thumb" style="background-position:75% 80%"></span>
+  <span class="t"><b>Explore Microsoft 365 administration</b><span>Microsoft Learn</span></span>
+</div><div class="cert" role="img" aria-label="Introduction to AI skills for nonprofits certificate">
+  <span class="thumb" style="background-position:100% 80%"></span>
+  <span class="t"><b>Introduction to AI skills for nonprofits</b><span>Microsoft Learn</span></span>
+</div><div class="cert" role="img" aria-label="Optimize business processes with Microsoft Copilot certificate">
+  <span class="thumb" style="background-position:0% 100%"></span>
+  <span class="t"><b>Optimize business processes with Microsoft Copilot</b><span>Microsoft Learn</span></span>
+</div><div class="cert" role="img" aria-label="Work smarter with Copilot prompts for IT professionals certificate">
+  <span class="thumb" style="background-position:25% 100%"></span>
+  <span class="t"><b>Work smarter with Copilot prompts for IT professionals</b><span>Microsoft Learn</span></span>
+</div><div class="cert" role="img" aria-label="Explore Microsoft 365 security foundations certificate">
+  <span class="thumb" style="background-position:50% 100%"></span>
+  <span class="t"><b>Explore Microsoft 365 security foundations</b><span>Microsoft Learn</span></span>
+</div><div class="cert" role="img" aria-label="Build and manage an agent certificate">
+  <span class="thumb" style="background-position:75% 100%"></span>
+  <span class="t"><b>Build and manage an agent</b><span>Microsoft Learn</span></span>
+</div><div class="cert" role="img" aria-label="Develop natural language solutions in Azure certificate">
+  <span class="thumb" style="background-position:100% 100%"></span>
+  <span class="t"><b>Develop natural language solutions in Azure</b><span>Microsoft Learn</span></span>
+</div>
+      </div>
+      <p class="certnote"><a class="btn btn-ghost" href="certificates.pdf" target="_blank" rel="noopener">Open all 30 certificates (PDF)</a></p>
     </div>
   </section>
 
@@ -256,7 +437,7 @@ footer{padding:2rem 0 3rem;color:var(--mute);font-size:.9rem;display:flex;justif
       <h2>Have a product to show? Let's make it look good.</h2>
       <p>Send me one photo or clip of your product and I'll make a free sample for you first.</p>
       <div class="cta">
-        <a class="btn btn-ghost" href="https://instagram.com/editor_plus_web_dev" target="_blank" rel="noopener">@editor_plus_web_dev</a>
+        <a class="btn btn-ghost" href="https://instagram.com/rohit_works24" target="_blank" rel="noopener">@rohit_works24</a>
         <a class="btn btn-ghost" href="mailto:venom78911@gmail.com?subject=Project%20enquiry">venom78911@gmail.com</a>
       </div>
     </div>
